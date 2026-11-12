@@ -1,11 +1,11 @@
 package ru.zoo.zooflow;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import ru.zoo.zooflow.service.AiService;
-import ru.zoo.zooflow.service.ExcelService;
+import ru.zoo.zooflow.service.PipelineService;
 
 @SpringBootApplication
 public class ZooFlowApplication {
@@ -15,24 +15,15 @@ public class ZooFlowApplication {
     }
 
     @Bean
-    public CommandLineRunner testExcelAndAi(ExcelService excelService, AiService aiService) {
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
+    }
+
+    @Bean
+    public CommandLineRunner startPipeline(PipelineService pipelineService) {
         return args -> {
-            System.out.println("--- ЗАПУСК КОНВЕЙЕРА ---");
-            var products = excelService.readProductsFromExcel("сириус.xlsx");
-
-            if (!products.isEmpty()) {
-                // Берем первый товар
-                var firstProduct = products.get(0);
-
-                // Отправляем в ИИ
-                var aiData = aiService.generateCard(firstProduct);
-
-                System.out.println("--- РЕЗУЛЬТАТ РАБОТЫ ИИ ---");
-                System.out.println("Сгенерированный заголовок: " + aiData.title());
-                System.out.println("Ключевые слова: " + aiData.seoKeywords());
-                System.out.println("Описание: \n" + aiData.fullDescription());
-            }
-            System.out.println("--------------------------");
+            // Укажи путь к файлу, если он лежит не в корне
+            pipelineService.runPipeline("сириус.xlsx");
         };
     }
 }

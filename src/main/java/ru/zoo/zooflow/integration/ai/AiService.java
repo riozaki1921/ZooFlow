@@ -1,4 +1,4 @@
-package ru.zoo.zooflow.service;
+package ru.zoo.zooflow.integration.ai;
 
 import ru.zoo.zooflow.domain.AiGeneratedData;
 import ru.zoo.zooflow.domain.ExcelProduct;
