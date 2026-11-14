@@ -1,5 +1,7 @@
 package ru.zoo.zooflow.domain;
 
+import java.util.List;
+
 public record ReadyScriptPayload(
         String article,          // Артикул
         String title,            // Название
@@ -11,5 +13,6 @@ public record ReadyScriptPayload(
         String meta_keywords,    // SEO Ключевые слова
         int category_id,         // ID категории (из Dictionary)
         int brand_id,            // ID бренда (из Dictionary)
-        int step                 // Шаг корзины (1 или 14(половина от количества паучей))
+        int step,// Шаг корзины (1 или 14(половина от количества паучей))
+        List<String> images
 ) {}

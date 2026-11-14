@@ -1,0 +1,21 @@
+# ==========================================
+# Настройки подключения к PostgreSQL
+# ==========================================
+spring.datasource.url=jdbc:postgresql://localhost:5432/zooflow
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ==========================================
+# Hibernate (только для чтения, схемой управляет Flyway)
+# ==========================================
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+
+# ==========================================
+# Flyway
+# ==========================================
+spring.flyway.enabled=true
+spring.flyway.locations=classpath:db/migration
+# Откладываем инициализацию Hibernate, чтобы Flyway успел создать таблицы
+spring.jpa.defer-datasource-initialization=true

@@ -1,17 +1,23 @@
-package ru.zoo.zooflow.service;
+package ru.zoo.zooflow.mapper;
 
 import org.springframework.stereotype.Service;
 import ru.zoo.zooflow.domain.AiGeneratedData;
 import ru.zoo.zooflow.domain.ExcelProduct;
 import ru.zoo.zooflow.domain.ReadyScriptPayload;
+import ru.zoo.zooflow.integration.image.ImageFetcherService;
+import ru.zoo.zooflow.dictionary.DictionaryService;
+
+import java.util.List;
 
 @Service
 public class PayloadMapper {
 
     private final DictionaryService dictionary;
+    private final ImageFetcherService imageFetcher;
 
-    public PayloadMapper(DictionaryService dictionary) {
+    public PayloadMapper(DictionaryService dictionary, ImageFetcherService imageFetcher) {
         this.dictionary = dictionary;
+        this.imageFetcher = imageFetcher;
     }
 
     public ReadyScriptPayload mapToPayload(ExcelProduct product, AiGeneratedData aiData) {
@@ -33,6 +39,8 @@ public class PayloadMapper {
             step = 14;
         }
 
+        List<String> images = imageFetcher.fetchImages(product);
+
         // 4. Собираем итоговый объект
         return new ReadyScriptPayload(
                 product.article(),
@@ -45,7 +53,8 @@ public class PayloadMapper {
                 aiData.seoKeywords(),
                 categoryId,
                 brandId,
-                step
+                step,
+                images
         );
     }
 }

@@ -1,4 +1,4 @@
-package ru.zoo.zooflow.service;
+package ru.zoo.zooflow.dictionary;
 
 import org.springframework.stereotype.Service;
 import java.util.Map;
@@ -7,6 +7,7 @@ import java.util.Map;
 public class DictionaryService {
 
     // Словарь категорий (Название -> ID)
+    // ВОЗЬМУ НАПРЯМУЮ С САЙТА
     private static final Map<String, Integer> CATEGORIES = Map.of(
             "Сухой корм для кошек", 266,
             "Влажный корм для кошек", 267,
